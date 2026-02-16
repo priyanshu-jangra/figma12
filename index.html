@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adashe – Data & Defi</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .font-montserrat {
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    /* Custom styles for better mobile experience */
+    @media (max-width: 640px) {
+      .section-padding {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .hero-text {
+        font-size: 2rem;
+      }
+    }
+    
+    /* FAQ Animation */
+    .faq-content {
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+    
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+    
+    .faq-open .faq-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+
+<body class="bg-white text-black">
+<header>
+  <nav class="w-full border-b border-gray-200 py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+      <!-- Logo -->
+      <div class="flex items-center gap-2">
+        <img src="assets/image/Logo.png" alt="Logo" class="w-auto h-8 sm:h-10">
+      </div>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center gap-6 lg:gap-8">
+        <a href="#" class="hover:text-purple-600 transition-colors text-sm lg:text-base">ABOUT</a>
+        <a href="#" class="hover:text-purple-600 transition-colors text-sm lg:text-base">SERVICES</a>
+        <a href="#" class="hover:text-purple-600 transition-colors text-sm lg:text-base">ROADMAP</a>
+        <a href="#" class="hover:text-purple-600 transition-colors text-sm lg:text-base">TEAM</a>
+        <a href="#" class="hover:text-purple-600 transition-colors text-sm lg:text-base">FAQ's</a>
+      </div>
+
+      <!-- CTA & Mobile Menu Button -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <button class="px-3 sm:px-4 lg:px-5 py-2 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition text-xs sm:text-sm lg:text-base whitespace-nowrap">
+          BUY TOKEN
+        </button>
+
+        <button onclick="toggleDark()" class="text-xl p-1 hidden sm:block">
+          🌙
+        </button>
+
+        <button id="mobile-menu-button" class="md:hidden text-2xl p-1">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden px-4 py-4 border-t border-gray-200 bg-white">
+      <div class="flex flex-col space-y-3">
+        <a href="#" class="hover:text-purple-600 transition-colors py-1">ABOUT</a>
+        <a href="#" class="hover:text-purple-600 transition-colors py-1">SERVICES</a>
+        <a href="#" class="hover:text-purple-600 transition-colors py-1">ROADMAP</a>
+        <a href="#" class="hover:text-purple-600 transition-colors py-1">TEAM</a>
+        <a href="#" class="hover:text-purple-600 transition-colors py-1">FAQ's</a>
+        <button onclick="toggleDark()" class="text-left hover:text-purple-600 py-1 flex items-center gap-2">
+          <span>🌙</span> Toggle Theme
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-20 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+    <div>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6 text-[#4F3BE5]">
+        Data and Defi
+      </h1>
+      <p class="text-gray-600 text-sm sm:text-base lg:text-lg leading-relaxed mb-6 md:mb-8">
+        Project Adashe is building a system for data federation and virtualization, 
+        tied to a smart contract that enables automatic execution of commands. 
+        We aim to eliminate inefficiencies, high costs, and restrictions in 
+        payments and record keeping, connecting the world of finance & data.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+        <button class="px-4 sm:px-6 py-2 sm:py-3 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition text-sm sm:text-base whitespace-nowrap">
+          BUY TOKEN
+        </button>
+        <button class="px-4 sm:px-6 py-2 sm:py-3 border border-purple-600 text-purple-600 rounded-full hover:bg-purple-600 hover:text-white transition text-sm sm:text-base whitespace-nowrap">
+          WHITEPAPER
+        </button>
+      </div>
+    </div>
+    <div class="mt-6 md:mt-0">
+      <img src="assets/image/eb7bac9fad091758e1d733ab2b44a23cfee8fa72.gif" alt="Adashe Animation" class="w-full rounded-lg max-w-lg mx-auto">
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-8 sm:py-12 md:py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8 text-center">
+      <div class="p-4">
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-purple-600">0.00044</h2>
+        <p class="mt-1 sm:mt-2 text-gray-600 text-xs sm:text-sm md:text-base">Most recent price (ADSE)</p>
+      </div>
+      <div class="p-4">
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-purple-600">$7000</h2>
+        <p class="mt-1 sm:mt-2 text-gray-600 text-xs sm:text-sm md:text-base">Average purchase (USD)</p>
+      </div>
+      <div class="p-4">
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-purple-600">9,000,000,000+</h2>
+        <p class="mt-1 sm:mt-2 text-gray-600 text-xs sm:text-sm md:text-base">Total tokens remaining</p>
+      </div>
+      <div class="p-4">
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-purple-600">65%</h2>
+        <p class="mt-1 sm:mt-2 text-gray-600 text-xs sm:text-sm md:text-base">YOY Growth</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="bg-[#F6F9FC] py-8 sm:py-12 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-8 lg:gap-12">
+        <!-- Header -->
+        <div>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-semibold text-[#4F3BE5] leading-tight">
+            Project Adashe
+          </h2>
+          <p class="mt-4 md:mt-6 text-[#403A53] text-sm sm:text-base lg:text-[15px] leading-relaxed max-w-3xl">
+            Adashe is a seamless fusion of Tradefi, DeFi, and Data systems, It is the future of Money, 
+            It is available across multiple Blockchains. Developed by crypto pioneers, aerospace inventors, 
+            engineers, data scientist and tech leaders, Adashe establishes a standardized industry framework 
+            for trade, finance, data and for adoption of blockchain and crypto.
+          </p>
+          <a href="#" class="inline-block mt-4 md:mt-6 text-[#263FDE] font-semibold hover:underline text-sm sm:text-base">
+            VIEW MORE →
+          </a>
+        </div>
+        
+        <!-- Features Grid -->
+        <div class="w-full">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+            <!-- Feature 1 -->
+            <div class="flex gap-3 sm:gap-4">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-full bg-[#EDEBFD] flex items-center justify-center shrink-0">
+                <img src="assets/image/Group 4.svg" class="w-5 sm:w-6 lg:w-7" alt="Executable Data Icon">
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg lg:text-[20px] font-semibold text-[#20187B]">Executable Data</h3>
+                <p class="text-xs sm:text-sm lg:text-[14px] text-[#403A53] mt-1">
+                  Adashe is a seamless fusion of Tradefi, DeFi, and Data systems, It is the future of Money.
+                </p>
+              </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="flex gap-3 sm:gap-4">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-full bg-[#EDEBFD] flex items-center justify-center shrink-0">
+                <img src="assets/image/Group 4 (1).svg" class="w-5 sm:w-6 lg:w-7" alt="DeFi Icon">
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg lg:text-[20px] font-semibold text-[#20187B]">Decentralized Finance</h3>
+                <p class="text-xs sm:text-sm lg:text-[14px] text-[#403A53] mt-1">
+                  Adashe is a seamless fusion of Tradefi, DeFi, and Data systems, It is the future of Money.
+                </p>
+              </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="flex gap-3 sm:gap-4">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-full bg-[#EDEBFD] flex items-center justify-center shrink-0">
+                <img src="assets/image/Vector.png" class="w-5 sm:w-6 lg:w-7" alt="Currency Icon">
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg lg:text-[20px] font-semibold text-[#20187B]">Currency</h3>
+                <p class="text-xs sm:text-sm lg:text-[14px] text-[#403A53] mt-1">
+                  Adashe is a seamless fusion of Tradefi, DeFi, and Data systems, It is the future of Money.
+                </p>
+              </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="flex gap-3 sm:gap-4">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-full bg-[#EDEBFD] flex items-center justify-center shrink-0">
+                <img src="assets/image/Group 4 (2).svg" class="w-5 sm:w-6 lg:w-7" alt="Trade Finance Icon">
+              </div>
+              <div>
+                <h3 class="text-base sm:text-lg lg:text-[20px] font-semibold text-[#20187B]">Trade Finance</h3>
+                <p class="text-xs sm:text-sm lg:text-[14px] text-[#403A53] mt-1">
+                  Adashe is a seamless fusion of Tradefi, DeFi, and Data systems, It is the future of Money.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap Section -->
+  <section class="py-12 md:py-20 bg-gradient-to-r from-[#F5F7FF] to-[#EEF1FF]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 md:gap-12">
+      <!-- Left Content -->
+      <div>
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#4F3BE5] mb-4 md:mb-5">
+          RoadMap
+        </h2>
+        <p class="text-gray-600 leading-relaxed mb-8 md:mb-10 text-sm sm:text-base">
+          Adashe is a seamless fusion of TradeFi, DeFi, and Data systems.
+          It is the future of money and is available across multiple blockchains.
+          Developed by crypto pioneers, aerospace inventors, engineers, data scientists and tech leaders,
+          Adashe establishes a standardized industry framework for trade, finance, data, and blockchain adoption.
+        </p>
+        
+        <!-- Icons Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-8">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-[#4F3BE5] flex items-center justify-center text-base sm:text-lg md:text-xl font-semibold">
+              <img src="assets/image/money.png" alt="Bounty Program Icon" class="w-full h-full object-contain">
+            </span>
+            <p class="font-medium text-gray-800 text-sm sm:text-base">Bounty Program</p>
+          </div>
+          
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-[#4F3BE5] flex items-center justify-center text-base sm:text-lg md:text-xl font-semibold">
+              <img src="assets/image/Frame 1000002718 (1).png" alt="Website and Apps Icon" class="w-full h-full object-contain">
+            </span>
+            <p class="font-medium text-gray-800 text-sm sm:text-base">Website and Apps</p>
+          </div>
+          
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-[#4F3BE5] flex items-center justify-center text-base sm:text-lg md:text-xl font-semibold">
+              <img src="assets/image/Frame 1000002718 (2).png" alt="Smart Contract Audit Icon" class="w-full h-full object-contain">
+            </span>
+            <p class="font-medium text-gray-800 text-sm sm:text-base">Smart Contract Audit</p>
+          </div>
+          
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-[#4F3BE5] flex items-center justify-center text-base sm:text-lg md:text-xl font-semibold">
+              <img src="assets/image/Frame 1000002718 (3).png" alt="Team KYC Icon" class="w-full h-full object-contain">
+            </span>
+            <p class="font-medium text-gray-800 text-sm sm:text-base">Team KYC</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Timeline -->
+      <div class="relative mt-8 lg:mt-0">
+        <ul class="space-y-6 md:space-y-8 ml-8 lg:ml-10">
+          <li class="flex items-start gap-3 md:gap-4 relative">
+            <div class="relative">
+              <div class="w-3 h-3 mt-1 rounded-full border-2 border-gray-400 bg-white"></div>
+            </div>
+            <p class="text-gray-600 text-sm sm:text-base">Website and Ecosystem Design</p>
+          </li>
+          
+          <li class="flex items-start gap-3 md:gap-4">
+            <div class="w-3 h-3 mt-1 rounded-full border-2 border-[#4F3BE5] bg-[#4F3BE5]"></div>
+            <p class="text-gray-800 font-semibold text-sm sm:text-base">Smart Contract</p>
+          </li>
+          
+          <li class="flex items-start gap-3 md:gap-4">
+            <div class="w-3 h-3 mt-1 rounded-full border-2 border-[#4F3BE5] bg-[#4F3BE5]"></div>
+            <p class="text-gray-800 font-semibold text-sm sm:text-base">Token Presale</p>
+          </li>
+          
+          <li class="flex items-start gap-3 md:gap-4">
+            <div class="w-3 h-3 mt-1 rounded-full border-2 border-gray-400 bg-white"></div>
+            <p class="text-gray-600 text-sm sm:text-base">Exchange Listing</p>
+          </li>
+          
+          <li class="flex items-start gap-3 md:gap-4">
+            <div class="w-3 h-3 mt-1 rounded-full border-2 border-gray-400 bg-white"></div>
+            <p class="text-gray-600 text-sm sm:text-base">DeFi Apps Launch</p>
+          </li>
+          
+          <li class="flex items-start gap-3 md:gap-4">
+            <div class="w-3 h-3 mt-1 rounded-full border-2 border-gray-400 bg-white"></div>
+            <p class="text-gray-600 text-sm sm:text-base">TradeFi and AI Trader Integration</p>
+          </li>
+          
+          <li class="flex items-start gap-3 md:gap-4">
+            <div class="w-3 h-3 mt-1 rounded-full border-2 border-gray-400 bg-white"></div>
+            <p class="text-gray-600 text-sm sm:text-base">Custom Blockchain</p>
+          </li>
+          
+          <li class="flex items-start gap-3 md:gap-4">
+            <div class="w-3 h-3 mt-1 rounded-full border-2 border-gray-400 bg-white"></div>
+            <p class="text-gray-600 text-sm sm:text-base">ATTOS Fork and App Full Deployment</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Partners Section -->
+  <section class="py-12 md:py-20 bg-gradient-to-r from-[#20187B] to-[#843AB2]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8 md:mb-12">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white font-montserrat mb-4">
+          Core Partner
+        </h1>
+        <p class="text-white font-montserrat text-sm sm:text-base md:text-[15px] max-w-2xl mx-auto px-4">
+          Adashe is a seamless fusion of Tradefi, DeFi, and Data systems, It is the future of Money, 
+          It is available across multiple Blockchains.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+        <!-- Partner 1 -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 transition-transform hover:scale-[1.02]">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-white rounded-2xl flex items-center justify-center shrink-0">
+            <img src="assets/image/Group 14.png" alt="Travel Avater" class="w-16 h-16 sm:w-20 sm:h-20 object-contain">
+          </div>
+          <div class="text-center sm:text-left">
+            <h2 class="text-white text-lg sm:text-xl md:text-2xl font-bold mb-1 sm:mb-2">Travel Avater</h2>
+            <p class="text-sm sm:text-base text-white/90">Comprehensive Travel Solution</p>
+          </div>
+        </div>
+        
+        <!-- Partner 2 -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 transition-transform hover:scale-[1.02]">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-white rounded-2xl flex items-center justify-center shrink-0 p-2">
+            <img src="assets/image/image 2.png" alt="PalRemit" class="w-full h-full object-contain rounded-lg">
+          </div>
+          <div class="text-center sm:text-left">
+            <h2 class="text-white text-lg sm:text-xl md:text-2xl font-bold mb-1 sm:mb-2">PalRemit</h2>
+            <p class="text-sm sm:text-base text-white/90">Borderless, Cheap remittances</p>
+          </div>
+        </div>
+        
+        <!-- Partner 3 -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 transition-transform hover:scale-[1.02]">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-white rounded-2xl flex items-center justify-center shrink-0 p-2">
+            <img src="assets/image/Frame 1000002731.png" alt="Raze Finance" class="w-full h-full object-contain">
+          </div>
+          <div class="text-center sm:text-left">
+            <h2 class="text-white text-lg sm:text-xl md:text-2xl font-bold mb-1 sm:mb-2">Raze Finance</h2>
+            <p class="text-sm sm:text-base text-white/90">A Fund raising platform</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smart Contract Section -->
+  <section class="max-w-7xl mx-auto px-4 py-8 sm:py-12 md:py-16">
+    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#4F3BE5] mb-4">Smart Contract</h2>
+    <p class="text-gray-600 max-w-2xl mb-8 sm:mb-12 text-sm sm:text-base">
+      Adashe is a seamless fusion of Tradefi, DeFi, and Data systems, It is the
+      future of Money, It is available across multiple Blockchains.
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 md:gap-10 text-center">
+      <div>
+        <img src="assets/image/farming.png" class="w-10 sm:w-12 md:w-14 mx-auto mb-3 sm:mb-4" />
+        <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Farming</h3>
+        <p class="text-gray-600 text-xs sm:text-sm">
+          Adashe is a seamless fusion of Tradefi, DeFi, and Data systems, It is
+          the future of Money.
+        </p>
+      </div>
+
+      <div>
+        <img src="assets/image/vestage.png" class="w-10 sm:w-12 md:w-14 mx-auto mb-3 sm:mb-4" />
+        <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Vesting</h3>
+        <p class="text-gray-600 text-xs sm:text-sm">
+          Adashe is a seamless fusion of Tradefi, DeFi, and Data systems, It is
+          the future of Money.
+        </p>
+      </div>
+
+      <div>
+        <img src="assets/image/sale.png" class="w-10 sm:w-12 md:w-14 mx-auto mb-3 sm:mb-4" />
+        <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Sales</h3>
+        <p class="text-gray-600 text-xs sm:text-sm">
+          Adashe is a seamless fusion of Tradefi, DeFi, and Data systems, It is
+          the future of Money.
+        </p>
+      </div>
+
+      <div>
+        <img src="assets/image/token.png" class="w-10 sm:w-12 md:w-14 mx-auto mb-3 sm:mb-4" />
+        <h3 class="font-semibold text-base sm:text-lg mb-1 sm:mb-2">Token</h3>
+        <p class="text-gray-600 text-xs sm:text-sm">
+          Adashe is a seamless fusion of Tradefi, DeFi, and Data systems, It is
+          the future of Money.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADSE DeFi Section -->
+  <section class="py-8 sm:py-12 md:py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#3B2ED1] mb-3 sm:mb-4 md:mb-6">ADSE DeFi</h2>
+        
+        <p class="text-gray-600 mb-6 sm:mb-8 md:mb-12 text-sm sm:text-base md:text-lg max-w-4xl">
+            Adashe DeFi is a seamless fusion of traditional banking and decentralized finance that brings insured, secure yield products and simple on/off ramps. Our platform supports banking, staking, lending and farming across multiple blockchains, while strong risk-controls and insurance coverage help protect users' funds and returns.
+        </p>
+
+        <div class="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:gap-12">
+            <!-- Left Column - Features -->
+            <div class="lg:w-1/2">
+                <div class="space-y-3 sm:space-y-4 md:space-y-6">
+                    <div>
+                        <h4 class="font-bold text-[#20187B] mb-1 sm:mb-2 text-base sm:text-lg">Banking:</h4>
+                        <p class="text-gray-600 text-sm sm:text-base">Bank your Stable Coin or ADSE and access it via our debit card, withdraw or deposit cash via ATM.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#20187B] mb-1 sm:mb-2 text-base sm:text-lg">Staking:</h4>
+                        <p class="text-gray-600 text-sm sm:text-base">Stake the LP tokens from our DeFi or other AMM platforms and earn LP staking rewards up to 10%.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#20187B] mb-1 sm:mb-2 text-base sm:text-lg">Lending:</h4>
+                        <p class="text-gray-600 text-sm sm:text-base">Lend your Adashe tokens to any one of our selected third-party borrowers for different annual APY.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#20187B] mb-1 sm:mb-2 text-base sm:text-lg">Farming:</h4>
+                        <p class="text-gray-600 text-sm sm:text-base">Farm your ADSE with pairs of other cryptocurrencies to help provide liquidity, earn transaction fees.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#20187B] mb-1 sm:mb-2 text-base sm:text-lg">Donate:</h4>
+                        <p class="text-gray-600 text-sm sm:text-base">Donate anonymously to featured projects, charities, causes, and individuals, at no platform fees.</p>
+                    </div>
+                </div>
+                
+                <button class="mt-6 sm:mt-8 px-4 sm:px-6 md:px-8 py-2.5 sm:py-3 border-2 border-[#3B2ED1] text-[#3B2ED1] rounded-full font-semibold hover:bg-[#3B2ED1] hover:text-white transition-colors duration-200 w-full sm:w-auto text-sm sm:text-base">
+                    VIEW CHAIN EXPLORER
+                </button>
+            </div>
+            
+            <!-- Right Column - Stats & Chart -->
+            <div class="lg:w-1/2 mt-6 sm:mt-0">
+                <div class="bg-[#F4F7FB] border border-gray-200 rounded-xl p-4 sm:p-5 md:p-6 lg:p-8 shadow-sm">
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8">
+                        <!-- SVG Chart -->
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 flex-shrink-0">
+                            <svg viewBox="0 0 172 172" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                                <path d="M160.242 129.406C149.561 147.675 132.519 161.365 112.377 167.855C92.2345 174.346 70.4062 173.182 51.0683 164.586C31.7305 155.99 16.2408 140.566 7.56305 121.265C-1.11472 101.964 -2.37131 80.1407 4.03371 59.971C10.4387 39.8013 24.0556 22.7013 42.2791 11.9428C60.5025 1.18424 82.0529 -2.47746 102.807 1.65829C123.561 5.79404 142.062 17.4368 154.769 34.3591C167.477 51.2813 173.499 72.2948 171.683 93.379L150.805 91.5809C152.178 75.6343 147.623 59.7412 138.012 46.9424C128.401 34.1437 114.409 25.3379 98.7118 22.2099C83.0148 19.0819 66.7155 21.8513 52.9326 29.9884C39.1497 38.1254 28.8508 51.0586 24.0065 66.3135C19.1622 81.5684 20.1126 98.0739 26.6759 112.672C33.2391 127.27 44.9544 138.936 59.5802 145.437C74.206 151.938 90.7154 152.818 105.95 147.909C121.184 143 134.073 132.647 142.152 118.829L160.242 129.406Z" fill="#12D8E5"/>
+                                <path d="M160.242 129.406C149.966 146.983 133.787 160.343 114.585 167.11C95.3827 173.878 74.4022 173.613 55.3768 166.363C36.3513 159.113 20.5151 145.348 10.6859 127.518C0.856717 109.688 -2.32785 88.949 1.69887 68.9912C5.72558 49.0335 16.7024 31.1516 32.6761 18.5274C48.6498 5.90332 68.5842 -0.644183 88.9324 0.0500026C109.28 0.744188 128.722 8.63503 143.799 22.3184C158.875 36.0018 168.607 54.5902 171.265 74.776L150.488 77.511C148.478 62.2439 141.117 48.1849 129.715 37.8358C118.312 27.4866 103.608 21.5185 88.2178 20.9935C72.828 20.4685 57.751 25.4205 45.6696 34.9685C33.5882 44.5165 25.2861 58.0411 22.2406 73.1358C19.1951 88.2304 21.6037 103.916 29.0378 117.401C36.4719 130.887 48.4493 141.298 62.8388 146.781C77.2282 152.264 93.0964 152.465 107.62 147.346C122.143 142.228 134.379 132.123 142.152 118.829L160.242 129.406Z" fill="#110DD8"/>
+                                <path d="M160.242 129.406C150.915 145.359 136.698 157.883 119.697 165.124C102.695 172.364 83.8139 173.936 65.8493 169.606C47.8848 165.276 31.7926 155.275 19.9566 141.084C8.12052 126.893 1.1702 109.267 0.135138 90.8171C-0.899926 72.3671 1.33372 54.0744 14.2098 38.6486C24.3843 23.2229 39.2569 11.4846 56.6245 5.17258C73.9921 -1.13943 92.9308 -1.68945 110.635 3.60401C128.34 8.89746 143.869 19.7528 154.921 34.5621L138.127 47.096C129.768 35.8953 118.023 27.6851 104.633 23.6815C91.242 19.6779 76.9181 20.0939 63.7825 24.8678C50.6469 29.6418 39.3983 38.5198 31.703 50.1868C24.0077 61.8537 20.2751 75.689 21.0579 89.6433C21.8408 103.598 27.0975 116.929 36.0494 127.662C45.0014 138.395 57.1724 145.959 70.7595 149.234C84.3467 152.508 98.6273 151.32 111.486 145.843C124.345 140.367 135.097 130.895 142.152 118.829L160.242 129.406Z" fill="#3FB4F6"/>
+                                <path d="M94.2514 171.603C82.6684 172.72 70.9793 171.474 59.8918 167.941C48.8043 164.408 38.5491 158.662 29.7471 151.051C20.945 143.439 13.7793 134.12 8.6837 123.659C3.5881 113.197 0.668647 101.81 0.102106 90.187C-0.464436 78.5641 1.33372 66.9471 5.3877 56.0394C9.44168 45.1317 15.6671 35.1602 23.6872 26.7286C31.7072 18.297 41.355 11.5808 52.0463 6.98646C62.7377 2.39216 74.2502 0.0153946 85.8869 7.45304e-05L85.9145 20.9557C77.1133 20.9673 68.4061 22.7649 60.3199 26.2397C52.2337 29.7145 44.9368 34.7943 38.871 41.1713C32.8052 47.5484 28.0967 55.0901 25.0306 63.3399C21.9644 71.5897 20.6044 80.376 21.0329 89.1667C21.4614 97.9575 23.6695 106.57 27.5234 114.482C31.3774 122.395 36.7971 129.443 43.4543 135.2C50.1115 140.957 57.8679 145.303 66.2537 147.975C74.6395 150.646 83.4803 151.589 92.2408 150.744L94.2514 171.603Z" fill="#C61AF1"/>
+                                <path d="M171.625 94.0188C170.485 106.194 166.761 117.987 160.703 128.609C154.644 139.231 146.389 148.439 136.49 155.619C126.59 162.798 115.274 167.784 103.295 170.243C91.3156 172.702 78.9499 172.579 67.0226 169.88C55.0952 167.181 43.8805 161.97 34.1267 154.594C24.373 147.218 16.3044 137.846 10.4595 127.105C4.61458 116.363 1.12766 104.499 0.231406 92.303C-0.664846 80.107 1.05018 67.8602 5.26206 56.3796L24.9356 63.5973C21.75 72.2803 20.4529 81.543 21.1307 90.7671C21.8086 99.9912 24.4458 108.965 28.8665 117.089C33.2872 125.213 39.3897 132.301 46.7668 137.88C54.1438 143.459 62.6258 147.4 71.6468 149.441C80.6678 151.482 90.0204 151.576 99.0804 149.716C108.14 147.856 116.7 144.085 124.187 138.655C131.674 133.225 137.917 126.26 142.5 118.226C147.082 110.192 149.899 101.274 150.761 92.0649L171.625 94.0188Z" fill="#753FF6"/>
+                            </svg>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="w-full max-w-xs sm:max-w-sm">
+                            <div class="space-y-2 sm:space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#7A3BFF]"></span>
+                                        <span class="font-medium text-gray-700 text-xs sm:text-sm">Reserves:</span>
+                                    </div>
+                                    <span class="text-gray-900 font-semibold text-xs sm:text-sm">63.78%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#C03AFF]"></span>
+                                        <span class="font-medium text-gray-700 text-xs sm:text-sm">Initial Token Sales:</span>
+                                    </div>
+                                    <span class="text-gray-900 font-semibold text-xs sm:text-sm">21.78%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#28C7F7]"></span>
+                                        <span class="font-medium text-gray-700 text-xs sm:text-sm">Marketing:</span>
+                                    </div>
+                                    <span class="text-gray-900 font-semibold text-xs sm:text-sm">2.5%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#1C32FF]"></span>
+                                        <span class="font-medium text-gray-700 text-xs sm:text-sm">Partner recruitment:</span>
+                                    </div>
+                                    <span class="text-gray-900 font-semibold text-xs sm:text-sm">5%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#00A7FF]"></span>
+                                        <span class="font-medium text-gray-700 text-xs sm:text-sm">Team Allocation:</span>
+                                    </div>
+                                    <span class="text-gray-900 font-semibold text-xs sm:text-sm">7%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-300 my-3 sm:my-4 md:my-5"></div>
+
+                    <!-- Token Info -->
+                    <div class="bg-white rounded-lg p-3 sm:p-4 border border-gray-200">
+                        <div class="flex justify-between items-center py-1.5 sm:py-2">
+                            <p class="text-xs sm:text-sm font-medium text-gray-700">Initial Minted Token:</p>
+                            <p class="text-xs sm:text-sm font-semibold text-gray-900">4,637,000,000</p>
+                        </div>
+                        <div class="flex justify-between items-center py-1.5 sm:py-2">
+                            <p class="text-xs sm:text-sm font-medium text-gray-700">Initial Token Supply:</p>
+                            <p class="text-xs sm:text-sm font-semibold text-gray-900">10,000,000,000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <!-- FAQ Section -->
+  <section class="py-8 sm:py-12 md:py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-[#3A2CF5] mb-6 sm:mb-8 md:mb-10">FAQ'S</h1>
+
+      <div class="space-y-3 sm:space-y-4">
+        <!-- FAQ Item 1 -->
+        <div class="border rounded-lg bg-white shadow-sm">
+          <button class="faq-toggle w-full flex justify-between items-center px-4 sm:px-6 py-3 sm:py-4 text-left">
+            <span class="text-gray-700 font-medium text-sm sm:text-base">Why did we create project Adashe ?</span>
+            <span class="faq-icon transition-transform">▼</span>
+          </button>
+          <div class="faq-content px-4 sm:px-6 pb-3 sm:pb-4 text-gray-600 text-sm sm:text-base hidden">
+            Your answer goes here. Project Adashe was created to bridge the gap between traditional finance and decentralized systems.
+          </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="border rounded-lg bg-white shadow-sm">
+          <button class="faq-toggle w-full flex justify-between items-center px-4 sm:px-6 py-3 sm:py-4 text-left">
+            <span class="text-gray-700 font-medium text-sm sm:text-base">Why is Project Adashe important?</span>
+            <span class="faq-icon transition-transform">▼</span>
+          </button>
+          <div class="faq-content px-4 sm:px-6 pb-3 sm:pb-4 text-gray-600 text-sm sm:text-base hidden">
+            Project Adashe addresses inefficiencies in current financial systems.
+          </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="border rounded-lg bg-white shadow-sm">
+          <button class="faq-toggle w-full flex justify-between items-center px-4 sm:px-6 py-3 sm:py-4 text-left">
+            <span class="text-gray-700 font-medium text-sm sm:text-base">What benefits does holding ADSE give an investor?</span>
+            <span class="faq-icon transition-transform">▼</span>
+          </button>
+          <div class="faq-content px-4 sm:px-6 pb-3 sm:pb-4 text-gray-600 text-sm sm:text-base hidden">
+            Holding ADSE provides multiple benefits including staking rewards and governance rights.
+          </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="border rounded-lg bg-white shadow-sm">
+          <button class="faq-toggle w-full flex justify-between items-center px-4 sm:px-6 py-3 sm:py-4 text-left">
+            <span class="text-gray-700 font-medium text-sm sm:text-base">Which technology stack are we going to use?</span>
+            <span class="faq-icon transition-transform">▼</span>
+          </button>
+          <div class="faq-content px-4 sm:px-6 pb-3 sm:pb-4 text-gray-600 text-sm sm:text-base hidden">
+            We use a combination of blockchain technologies including Ethereum and our custom blockchain solution.
+          </div>
+        </div>
+
+        <!-- FAQ Item 5 -->
+        <div class="border rounded-lg bg-white shadow-sm">
+          <button class="faq-toggle w-full flex justify-between items-center px-4 sm:px-6 py-3 sm:py-4 text-left">
+            <span class="text-gray-700 font-medium text-sm sm:text-base">What are other benefits for society?</span>
+            <span class="faq-icon transition-transform">▼</span>
+          </button>
+          <div class="faq-content px-4 sm:px-6 pb-3 sm:pb-4 text-gray-600 text-sm sm:text-base hidden">
+            Project Adashe promotes financial inclusion and reduces transaction costs.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Team Section -->
+  <section class="py-8 sm:py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-8 sm:mb-12 md:mb-16">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#4F3BE5] font-bold mb-3 sm:mb-4">Our Team</h1>
+        <p class="text-sm sm:text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
+          Our success stems from the leadership, professionalism and vision of our management and staff.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 justify-items-center">
+        <!-- Card 1 -->
+        <div class="w-full max-w-sm bg-white shadow-lg rounded-xl overflow-hidden transition-transform hover:scale-[1.02]">
+          <img src="assets/image/Othniel Mbamalu.png" alt="Othniel Mbamalu" class="w-full h-48 sm:h-56 object-cover">
+          <div class="p-4 sm:p-6">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-gray-800">Othniel Mbamalu</h2>
+                <p class="text-sm sm:text-base text-purple-600 font-semibold">CEO</p>
+              </div>
+              <img src="assets/image/link.png" class="w-6 h-6 sm:w-8 sm:h-8" alt="LinkedIn">
+            </div>
+            <p class="text-gray-600 text-xs sm:text-sm">
+              An Aerospace Inventor with multiple US patents and an innovator in multiple spaces including Blockchain and Crypto.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="w-full max-w-sm bg-white shadow-lg rounded-xl overflow-hidden transition-transform hover:scale-[1.02]">
+          <img src="assets/image/Gerald Monroe .png" alt="Gerald Monroe" class="w-full h-48 sm:h-56 object-cover">
+          <div class="p-4 sm:p-6">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-gray-800">Gerald Monroe</h2>
+                <p class="text-sm sm:text-base text-purple-600 font-semibold">CTO</p>
+              </div>
+              <img src="assets/image/link.png" class="w-6 h-6 sm:w-8 sm:h-8" alt="LinkedIn">
+            </div>
+            <p class="text-gray-600 text-xs sm:text-sm">
+              Gerald has over 10 years of experience as a senior blockchain developer and has served as a C-Level Member and advisor to several industry-leading blockchain projects.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="w-full max-w-sm bg-white shadow-lg rounded-xl overflow-hidden transition-transform hover:scale-[1.02]">
+          <img src="assets/image/Quivira. Ophir.png" alt="Quivira Ophir" class="w-full h-48 sm:h-56 object-cover">
+          <div class="p-4 sm:p-6">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-gray-800">Quivira Ophir</h2>
+                <p class="text-sm sm:text-base text-purple-600 font-semibold">Chief Marketing Officer</p>
+              </div>
+              <img src="assets/image/link.png" class="w-6 h-6 sm:w-8 sm:h-8" alt="LinkedIn">
+            </div>
+            <p class="text-gray-600 text-xs sm:text-sm">
+              One of Africa's top crypto influencers, Quivira's skills extend beyond marketing into programming and business management.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advisors Section -->
+  <section class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      
+      <!-- Heading -->
+      <div class="text-center mb-10">
+        <h1 class="text-3xl sm:text-4xl font-bold text-[#4F3BE5]">Advisors</h1>
+        <p class="text-gray-600 mt-2 text-sm sm:text-base">
+          Our success stems from the leadership, professionalism and vision of our 
+          management and staff.
+        </p>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+
+        <!-- Card 1 -->
+        <div class="text-center">
+          <img src="assets/image/Periklis Papadopoulos.png" class="w-full h-48 sm:h-56 object-cover rounded-lg" />
+          <div class="flex justify-center items-center mt-3 gap-2">
+            <h3 class="font-semibold text-gray-800 text-sm sm:text-base">Periklis Papadopoulos</h3>
+            <a href="#" class="inline-block">
+              <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" class="w-5 h-5" />
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="text-center">
+          <img src="assets/image/Jon Gillon.png" class="w-full h-48 sm:h-56 object-cover rounded-lg" />
+          <div class="flex justify-center items-center mt-3 gap-2">
+            <h3 class="font-semibold text-gray-800 text-sm sm:text-base">Jon Gillon</h3>
+            <a href="#" class="inline-block">
+              <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" class="w-5 h-5" />
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="text-center">
+          <img src="assets/image/Nick Raffin.png" class="w-full h-48 sm:h-56 object-cover rounded-lg" />
+          <div class="flex justify-center items-center mt-3 gap-2">
+            <h3 class="font-semibold text-gray-800 text-sm sm:text-base">Nick Raffin</h3>
+            <a href="#" class="inline-block">
+              <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" class="w-5 h-5" />
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="text-center">
+          <img src="assets/image/Uzochukwu Mbamalu.png" class="w-full h-48 sm:h-56 object-cover rounded-lg" />
+          <div class="flex justify-center items-center mt-3 gap-2">
+            <h3 class="font-semibold text-gray-800 text-sm sm:text-base">Uzochukwu Mbamalu</h3>
+            <a href="#" class="inline-block">
+              <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" class="w-5 h-5" />
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest News Section -->
+  <section class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Heading -->
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#4F3BE5] mb-8 sm:mb-10">
+        Latest News
+      </h2>
+
+      <!-- Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+
+        <!-- Card 1 -->
+        <div class="bg-white shadow-md rounded-lg overflow-hidden transition-transform hover:scale-[1.02]">
+          <img src="assets/image/newfeature1.png" alt="News 1" class="w-full h-48 object-cover">
+
+          <div class="p-4 sm:p-5">
+            <h3 class="text-base sm:text-lg font-semibold mb-2">
+              New Features in Adashe 2.0
+            </h3>
+
+            <a href="#" class="text-blue-600 text-sm font-medium hover:underline">
+              View Details
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white shadow-md rounded-lg overflow-hidden transition-transform hover:scale-[1.02]">
+          <img src="assets/image/newfeture2.png" alt="News 2" class="w-full h-48 object-cover">
+
+          <div class="p-4 sm:p-5">
+            <h3 class="text-base sm:text-lg font-semibold mb-2">
+              New Features in Adashe 2.0
+            </h3>
+
+            <a href="#" class="text-blue-600 text-sm font-medium hover:underline">
+              View Details
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white shadow-md rounded-lg overflow-hidden transition-transform hover:scale-[1.02]">
+          <img src="assets/image/newfeature3.png" alt="News 3" class="w-full h-48 object-cover">
+
+          <div class="p-4 sm:p-5">
+            <h3 class="text-base sm:text-lg font-semibold mb-2">
+              New Features in Adashe 2.0
+            </h3>
+
+            <a href="#" class="text-blue-600 text-sm font-medium hover:underline">
+              View Details
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Exchanges Section -->
+  <section class="py-12 md:py-20 bg-gradient-to-r from-[#20187B] to-[#843AB2]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Heading -->
+      <div class="text-center mb-8 md:mb-12">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white font-montserrat mb-4">
+          Exchanges
+        </h1>
+        <p class="text-white font-montserrat text-sm sm:text-base md:text-[15px] max-w-2xl mx-auto px-4">
+          Adashe is a seamless fusion of Tradefi, DeFi, and Data systems. It is the future of money, available across multiple blockchains.
+        </p>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
+
+        <!-- Exchange 1 -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 sm:p-5 flex flex-col items-center gap-4 transition-transform hover:scale-[1.02]">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-white rounded-2xl flex items-center justify-center">
+            <img src="assets/image/avtar.png" alt="Exchange 1" class="w-12 h-12 sm:w-16 sm:h-16 object-contain">
+          </div>
+          <div class="text-center">
+            <h2 class="text-white text-base sm:text-lg md:text-xl font-bold">Exchange 1</h2>
+            <p class="text-xs sm:text-sm text-white/90 mt-1">Trading Platform</p>
+          </div>
+        </div>
+
+        <!-- Exchange 2 -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 sm:p-5 flex flex-col items-center gap-4 transition-transform hover:scale-[1.02]">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-white rounded-2xl flex items-center justify-center">
+            <img src="assets/image/pal2.png" alt="Exchange 2" class="w-12 h-12 sm:w-16 sm:h-16 object-contain">
+          </div>
+          <div class="text-center">
+            <h2 class="text-white text-base sm:text-lg md:text-xl font-bold">Exchange 2</h2>
+            <p class="text-xs sm:text-sm text-white/90 mt-1">Trading Platform</p>
+          </div>
+        </div>
+
+        <!-- Exchange 3 -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 sm:p-5 flex flex-col items-center gap-4 transition-transform hover:scale-[1.02]">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-white rounded-2xl flex items-center justify-center">
+            <img src="assets/image/raze3.png" alt="Exchange 3" class="w-12 h-12 sm:w-16 sm:h-16 object-contain">
+          </div>
+          <div class="text-center">
+            <h2 class="text-white text-base sm:text-lg md:text-xl font-bold">Exchange 3</h2>
+            <p class="text-xs sm:text-sm text-white/90 mt-1">Trading Platform</p>
+          </div>
+        </div>
+
+        <!-- Exchange 4 -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 sm:p-5 flex flex-col items-center gap-4 transition-transform hover:scale-[1.02]">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-white rounded-2xl flex items-center justify-center">
+            <img src="assets/image/raze4.png" alt="Exchange 4" class="w-12 h-12 sm:w-16 sm:h-16 object-contain">
+          </div>
+          <div class="text-center">
+            <h2 class="text-white text-base sm:text-lg md:text-xl font-bold">Exchange 4</h2>
+            <p class="text-xs sm:text-sm text-white/90 mt-1">Trading Platform</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured On Section -->
+  <section class="py-8 sm:py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-[#4F3BE5] text-center mb-6 sm:mb-8 md:mb-10">Featured On</h1>
+      <div class="flex flex-wrap justify-center items-center gap-6 sm:gap-8 md:gap-10">
+        <img src="assets/image/bing.png" alt="Bing" class="">
+        <img src="assets/image/google.png" alt="Google" class="">
+        <img src="assets/image/yahoo.png" alt="Yahoo" class="">
+      </div>
+    </div>
+  </section>
+<section class="relative">
+  <!-- Background Image -->
+  <div class="bg-[url('/assets/image/footer.png')] bg-cover bg-center min-h-[200px] flex items-center justify-center relative">
+    
+    <!-- Dark Overlay -->
+    <div class="absolute inset-0 bg-black/50"></div>
+
+    <!-- Content -->
+    <div class="relative text-center px-4 flex flex-col md:flex-row items-center gap-6 md:gap-[100px]">
+      <div>
+        <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white">
+          Stay Close, We Are Always Here
+        </h1>
+        <p class="text-white mt-2 text-xs sm:text-sm md:text-base">
+          Do you have questions? Please get in touch with our friendly team.
+        </p>
+      </div>
+      
+      <button
+        class="mt-0 md:mt-5 px-6 sm:px-8 py-2 sm:py-3 rounded-full text-white font-medium
+               bg-gradient-to-r from-[#4B3BE4] to-[#7836EB]
+               border border-transparent
+               hover:bg-transparent hover:border-white
+               transition-all duration-300 text-sm sm:text-base"
+      >
+        Contact Us 👉
+      </button>
+    </div>
+
+  </div>
+</section>
+
+</main>
+<footer class="bg-[#F3F7FF] py-12 md:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+
+    <!-- Left Content -->
+    <div class="sm:col-span-2 lg:col-span-1">
+      <p class="text-gray-600 text-sm leading-relaxed max-w-[250px] sm:max-w-full">
+        Project Adashe is building a system for data federation and virtualization, 
+        tied to a smart contract it can enable automatic execution of commands.
+      </p>
+
+      <!-- Social Icons -->
+      <div class="flex items-center gap-4 mt-5">
+        <a href="https://www.linkedin.com/in/priyanshu-jangra-413b07379/" class="social-icon">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="https://x.com/priyasnhu123" class="social-icon">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        <a href="https://www.facebook.com/" class="social-icon">
+          <i class="fa-brands fa-facebook"></i>
+        </a>
+      </div>
+
+      <!-- Logo -->
+      <div class="mt-8 sm:mt-10">
+        <img src="/assets/image/logo.png" alt="logo" class="h-8 sm:h-10">
+        <p class="text-gray-600 text-sm mt-2">© 2023 adashe</p>
+      </div>
+    </div>
+
+    <!-- Sitemap -->
+    <div>
+      <h3 class="text-[#4B3BE4] font-semibold mb-4 text-base sm:text-lg">SITEMAP</h3>
+      <ul class="text-gray-700 space-y-2 text-sm sm:text-base">
+        <li><a href="#" class="hover:text-[#4B3BE4] transition-colors">About</a></li>
+        <li><a href="#" class="hover:text-[#4B3BE4] transition-colors">Service</a></li>
+        <li><a href="#" class="hover:text-[#4B3BE4] transition-colors">Roadmap</a></li>
+        <li><a href="#" class="hover:text-[#4B3BE4] transition-colors">Team</a></li>
+      </ul>
+    </div>
+
+    <!-- Company -->
+    <div>
+      <h3 class="text-[#4B3BE4] font-semibold mb-4 text-base sm:text-lg">COMPANY</h3>
+      <ul class="text-gray-700 space-y-2 text-sm sm:text-base">
+        <li><a href="#" class="hover:text-[#4B3BE4] transition-colors">Privacy Policy</a></li>
+        <li><a href="#" class="hover:text-[#4B3BE4] transition-colors">Careers</a></li>
+        <li><a href="#" class="hover:text-[#4B3BE4] transition-colors">Latest News</a></li>
+        <li><a href="#" class="hover:text-[#4B3BE4] transition-colors">FAQ's</a></li>
+      </ul>
+    </div>
+
+    <!-- Location + Newsletter -->
+    <div class="sm:col-span-2 lg:col-span-1">
+      <h3 class="text-[#4B3BE4] font-semibold mb-4 text-base sm:text-lg">LOCATION</h3>
+
+      <div class="space-y-4 text-gray-700 text-sm sm:text-base">
+        <div class="flex items-center gap-2">
+          <img src="/assets/image/ambuja.png" class="h-5 w-7 object-contain" alt="">
+          <span>Abuja Nigeria</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <img src="/assets/image/newport.png" class="h-5 w-7 object-contain" alt="">
+          <span>Newport Beach, California</span>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <h3 class="mt-6 sm:mt-8 text-gray-700 font-medium text-sm sm:text-base">Join Our Newsletter</h3>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center mt-3 bg-white rounded-full shadow-sm p-1 gap-2 sm:gap-0">
+        <input
+          type="email"
+          placeholder="Your email address"
+          class="flex-1 px-4 py-2 sm:py-2 rounded-full sm:rounded-full outline-none text-sm w-full"
+        >
+        <button
+          class="bg-gradient-to-r from-[#4B3BE4] to-[#7836EB] text-white px-5 py-2 rounded-full text-sm whitespace-nowrap"
+        >
+          Subscribe
+        </button>
+      </div>
+
+      <p class="text-gray-500 text-xs mt-2">
+        * Will send you weekly updates for your better engagement.
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  // Theme Toggle
+  function toggleDark() {
+    const html = document.documentElement;
+    html.classList.toggle("dark");
+    
+    if (html.classList.contains("dark")) {
+      localStorage.setItem("theme", "dark");
+    } else {
+      localStorage.setItem("theme", "light");
+    }
+  }
+
+  // Mobile Menu Toggle
+  function toggleMobileMenu() {
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuButton = document.getElementById('mobile-menu-button');
+    
+    mobileMenu.classList.toggle('hidden');
+    
+    if (mobileMenu.classList.contains('hidden')) {
+      menuButton.innerHTML = '☰';
+    } else {
+      menuButton.innerHTML = '✕';
+    }
+  }
+
+  // FAQ Toggle Functionality
+  function toggleFAQ(event) {
+    const button = event.currentTarget;
+    const content = button.nextElementSibling;
+    const icon = button.querySelector('.faq-icon');
+    
+    // Toggle content visibility
+    if (content.classList.contains('hidden')) {
+      content.classList.remove('hidden');
+      button.parentElement.classList.add('faq-open');
+    } else {
+      content.classList.add('hidden');
+      button.parentElement.classList.remove('faq-open');
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    // Set initial theme
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+
+    // Mobile menu functionality
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    if (mobileMenuButton) {
+      mobileMenuButton.addEventListener('click', toggleMobileMenu);
+    }
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (event) => {
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuButton = document.getElementById('mobile-menu-button');
+      
+      if (mobileMenu && menuButton && 
+          !mobileMenu.contains(event.target) && 
+          !menuButton.contains(event.target) && 
+          !mobileMenu.classList.contains('hidden')) {
+        toggleMobileMenu();
+      }
+    });
+
+    // FAQ functionality
+    const faqToggles = document.querySelectorAll('.faq-toggle');
+    faqToggles.forEach(toggle => {
+      toggle.addEventListener('click', toggleFAQ);
+    });
+  });
+</script>
+</body>
+</html>
